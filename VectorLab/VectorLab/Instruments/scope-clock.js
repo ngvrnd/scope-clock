@@ -2,6 +2,8 @@
   const $ = id => document.getElementById(id);
   const cv = $('scope'), g = cv.getContext('2d');
   const N = 900, C = N / 2, R = 400;
+  const periodDisk = new Path2D();
+  periodDisk.arc(C, C - R * 0.5, R * 0.045, 0, 2 * Math.PI);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const L = (x0, y0, x1, y1) => ['L', x0, y0, x1, y1];
@@ -163,8 +165,8 @@
     hum = +$('hum').value * 0.6;
     const d = new Date();
     path = new Path2D(); retracePath = new Path2D(); last = null;
-    if (mode === 'analog') analogFace(d, false);
-    else if (mode === 'both') analogFace(d, true);
+    const showsHands = mode === 'analog' || mode === 'both';
+    if (showsHands) analogFace(d, mode === 'both');
     else if (mode === 'digital') digitalFace(d);
     else fontSheet();
 
@@ -172,6 +174,13 @@
     g.shadowBlur = 0;
     g.fillStyle = `rgba(4,8,5,${persist === 0 ? 1 : 0.6 - persist * 0.06})`;
     g.fillRect(0, 0, N, N);
+
+    if (showsHands) {
+      // Redraw the lamp under the hands so its center goes dark immediately at midnight.
+      g.fillStyle = d.getHours() >= 12 ? `rgb(60,${145 + bright * 10},102)` : '#040805';
+      g.fill(periodDisk);
+      path.addPath(periodDisk);
+    }
 
     g.globalCompositeOperation = 'lighter';
     g.lineCap = 'round'; g.lineJoin = 'round';

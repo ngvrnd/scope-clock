@@ -16,6 +16,25 @@ def check_clock(page):
     return "mode=font"
 
 
+def check_period_disk(browser):
+    page = browser.new_page(timezone_id="UTC", reduced_motion="reduce")
+    page.goto((PANELS / "scope-clock.html").as_uri())
+    for mode in ("analog", "both"):
+        page.locator(f"[data-mode={mode}]").click()
+        for _ in range(2):
+            page.locator("#h24").click()
+            for time, pm in [("11:59:59", False), ("12:00:00", True),
+                             ("23:59:59", True), ("00:00:00", False)]:
+                page.clock.set_fixed_time(f"2026-12-07T{time}Z")
+                # Sample beside the vertical hands, inside and on the right edge of the disk.
+                page.wait_for_function("""pm => {
+                    const ctx = document.getElementById('scope').getContext('2d');
+                    const greenAt = x => ctx.getImageData(x, 250, 1, 1).data[1];
+                    return greenAt(468) > 30 && (pm ? greenAt(459) > 110 : greenAt(459) < 30);
+                }""", arg=pm, timeout=5000)
+    page.close()
+
+
 def check_cobweb(page):
     count = int(page.locator("#oN").inner_text())
     page.locator("#iter").click()
@@ -64,6 +83,7 @@ def check_layout(page):
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get("CHROME_BIN"))
+        check_period_disk(browser)
         context = browser.new_context(is_mobile=True, has_touch=True, device_scale_factor=2, offline=True)
         context.add_init_script("""window.messages = [];
             window.webkit = {messageHandlers:{instrument:{postMessage(x){messages.push(x)}}}};""")
