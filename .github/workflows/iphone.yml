@@ -31,3 +31,13 @@ jobs:
             -destination "platform=iOS Simulator,id=$IPHONE_UDID" \
             -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/VectorLab.xcresult" \
             CODE_SIGNING_ALLOWED=NO
+  phone-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise offline instruments at seven phone viewport sizes
+        run: |
+          python3 -m venv "$RUNNER_TEMP/phone-layout"
+          "$RUNNER_TEMP/phone-layout/bin/pip" install playwright==1.55.0
+          CHROME_BIN="$(command -v google-chrome)" "$RUNNER_TEMP/phone-layout/bin/python" VectorLab/Checks/phone_layout.py
