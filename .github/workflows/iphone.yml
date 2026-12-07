@@ -25,12 +25,21 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a') as env:
               print('IPHONE_UDID=' + iphone['udid'], file=env)
           PY
+      - name: Boot the iPhone before running UI automation
+        run: xcrun simctl bootstatus "$IPHONE_UDID" -b
       - name: Build and exercise all three displays
         run: |
           xcodebuild test -project VectorLab/VectorLab.xcodeproj -scheme VectorLab \
-            -destination "platform=iOS Simulator,id=$IPHONE_UDID" \
-            -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/VectorLab.xcresult" \
-            CODE_SIGNING_ALLOWED=NO
+            -destination "platform=iOS Simulator,id=$IPHONE_UDID,arch=$(uname -m)" \
+            -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/VectorLab.xcresult"
+      - name: Preserve simulator screenshots and test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: VectorLab-simulator-results
+          path: ${{ runner.temp }}/VectorLab.xcresult
+          retention-days: 7
+          if-no-files-found: ignore
   phone-layout:
     runs-on: ubuntu-latest
     timeout-minutes: 10
