@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scope Clock</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="host.js" defer></script>
+  <script src="scope-clock.js" defer></script>
+</head>
+<body class="clock" data-source="scope-clock">
+  <main>
+    <section class="stage" aria-label="Scope Clock display">
+      <header><h1>Scope Clock</h1><span class="model">X–Y · P31</span></header>
+      <div class="display"><canvas id="scope" width="900" height="900" role="img" aria-label="Green oscilloscope clock"></canvas></div>
+      <div class="plate"><span>Sine / cosine deflection</span><time id="plateTime" aria-live="off"></time></div>
+    </section>
+    <section class="settings" aria-label="Instrument controls">
+      <div class="modes" role="group" aria-label="Clock face">
+        <button data-mode="analog">Analog</button><button data-mode="digital">Digital</button>
+        <button data-mode="both">Both</button><button data-mode="font" aria-label="Font sheet">Glyphs</button>
+      </div>
+      <div class="button-row">
+        <button id="h24" aria-pressed="false">24-hour</button>
+        <button id="retrace" aria-pressed="false">Show retrace</button>
+      </div>
+      <details open><summary>Beam controls</summary><div class="inside">
+        <div class="ctl"><label for="bright">Intensity<output id="brightOut" for="bright">6</output></label>
+          <input type="range" id="bright" min="1" max="10" step="1" value="6"></div>
+        <div class="ctl"><label for="focus">Focus<output id="focusOut" for="focus">7</output></label>
+          <input type="range" id="focus" min="1" max="10" step="1" value="7"></div>
+        <div class="ctl"><label for="persist">Persistence<output id="persistOut" for="persist">4</output></label>
+          <input type="range" id="persist" min="0" max="9" step="1" value="4"></div>
+        <div class="ctl"><label for="hum">60 Hz hum<output id="humOut" for="hum">0</output></label>
+          <input type="range" id="hum" min="0" max="10" step="1" value="0"></div>
+      </div></details>
+      <details><summary>About the clock</summary><div class="inside">
+        <p>Inspired by the NixieBunny scope clock. Each glyph is drawn with straight strokes and elliptical arcs. Show retrace reveals the beam’s travel between strokes.</p>
+      </div></details>
+      <button class="share" id="share">Share setup</button>
+    </section>
+  </main>
+</body>
+</html>

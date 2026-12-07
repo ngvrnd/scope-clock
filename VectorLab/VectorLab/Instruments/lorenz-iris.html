@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lorenz on the IRIS</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="host.js" defer></script>
+  <script src="lorenz-iris.js" defer></script>
+</head>
+<body class="iris" data-source="lorenz-iris">
+  <main>
+    <section class="stage" aria-label="Lorenz on the IRIS display">
+      <header><h1>Lorenz on the IRIS</h1><span class="model">3D phase space</span></header>
+      <div class="display" id="vp"><canvas id="gl" role="img" aria-label="Two projected Lorenz trajectories, yellow A and magenta B"></canvas></div>
+      <div class="readout" aria-live="off">
+        <span><b>t</b><span id="hT">0</span></span><span><b>|A−B|</b><span id="hD">0</span></span>
+        <span><b>Zoom</b><span id="hZ">1×</span></span>
+      </div>
+    </section>
+    <section class="settings" aria-label="Instrument controls">
+      <div class="button-row">
+        <button id="pause" class="primary" aria-pressed="false">Pause</button>
+        <button id="restart">Restart</button>
+        <button id="resetView">Reset view</button>
+      </div>
+      <details open><summary>View controls</summary><div class="inside">
+        <p>Drag to rotate. Pinch to zoom.</p>
+      <div class="button-row">
+        <button id="zoomOut" aria-label="Zoom out">Zoom −</button>
+        <button id="zoomIn" aria-label="Zoom in">Zoom +</button>
+        <button id="spin" aria-pressed="true">Auto-spin</button>
+        <button id="showB" aria-pressed="true">Second trajectory</button>
+      </div>
+      </div></details>
+      <details><summary>System parameters</summary><div class="inside">
+        <div class="ctl"><label for="sigma">σ · Sigma<output id="sigmaOut" for="sigma">10</output></label>
+          <input type="range" id="sigma" min="1" max="20" step="0.1" value="10"></div>
+        <div class="ctl"><label for="rho">ρ · Rho<output id="rhoOut" for="rho">28</output></label>
+          <input type="range" id="rho" min="0.5" max="120" step="0.01" value="28"></div>
+        <div class="ctl"><label for="beta">β · Beta<output id="betaOut" for="beta">2.6667</output></label>
+          <input type="range" id="beta" min="0.5" max="6" step="0.0001" value="2.6667"></div>
+        <div class="ctl"><label for="gap">Starting gap<output id="gapOut" for="gap">-5</output></label>
+          <input type="range" id="gap" min="-10" max="-1" step="1" value="-5"></div>
+        <div class="ctl"><label for="speed">Speed<output id="speedOut" for="speed">3</output></label>
+          <input type="range" id="speed" min="0" max="8" step="1" value="3"></div>
+        <div class="ctl"><label for="trail">Trail length<output id="trailOut" for="trail">5000</output></label>
+          <input type="range" id="trail" min="500" max="20000" step="500" value="5000"></div>
+      <div class="button-row">
+        <button id="classic">Classic values</button>
+        <button data-rho="14">ρ 14 · settles</button>
+        <button data-rho="24">ρ 24 · transient</button>
+        <button data-rho="99.96">ρ 99.96 · periodic</button>
+      </div>
+      </div></details>
+      <details><summary>Trajectory readouts</summary><div class="inside">
+        <div class="readout coords"><span class="a"><b>A</b><span id="hA"></span></span><span class="b"><b>B</b><span id="hB"></span></span></div>
+        <p>A and B start a small distance apart. The readout |A−B| measures their separation in three dimensions. Integration uses fourth-order Runge–Kutta with a time step of 0.005.</p>
+      </div></details>
+      <button class="share" id="share">Share setup</button>
+    </section>
+  </main>
+</body>
+</html>

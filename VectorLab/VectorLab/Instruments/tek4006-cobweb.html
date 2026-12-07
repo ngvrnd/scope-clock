@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tek 4006</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="host.js" defer></script>
+  <script src="tek4006-cobweb.js" defer></script>
+</head>
+<body class="tek" data-source="tek4006-cobweb">
+  <main>
+    <section class="stage" aria-label="Tek 4006 display">
+      <header><h1>Tek 4006</h1><span class="model">Storage tube</span></header>
+      <div class="display">
+        <canvas id="store" width="1024" height="780" role="img" aria-label="Logistic-map parabola, diagonal and cobweb orbit"></canvas>
+        <canvas id="beam" width="1024" height="780" aria-hidden="true"></canvas>
+      </div>
+      <div class="plate"><span>xₙ₊₁ = r xₙ (1 − xₙ)</span><span id="baudPlate">2400 baud</span></div>
+      <div class="readout" aria-live="off">
+        <span><b>n</b><span id="oN">0</span></span><span><b>x</b><span id="oX"></span></span>
+        <span><b>r</b><span id="oR"></span></span><span><b>x*</b><span id="oF"></span></span>
+      </div>
+    </section>
+    <section class="settings" aria-label="Instrument controls">
+      <div class="button-row">
+        <button id="iter" class="primary">Iterate</button>
+        <button id="run" aria-pressed="false">Run</button>
+        <button id="page">Page / erase</button>
+      </div>
+      <details open><summary>Orbit controls</summary><div class="inside">
+        <div class="ctl"><label for="r">Growth r<output id="rOut" for="r">3.2</output></label>
+          <input type="range" id="r" min="2.5" max="4" step="0.005" value="3.2"></div>
+        <div class="ctl"><label for="x0">Starting x₀<output id="xOut" for="x0">0.2</output></label>
+          <input type="range" id="x0" min="0.001" max="0.999" step="0.001" value="0.2"></div>
+        <div class="ctl"><label for="steps">Iterations per press<output id="stepsOut" for="steps">25</output></label>
+          <input type="range" id="steps" min="1" max="200" step="1" value="25"></div>
+        <div class="ctl"><label for="baud">Line speed</label><select id="baud">
+          <option value="300">300 baud</option><option value="1200">1200 baud</option>
+          <option value="2400" selected>2400 baud</option><option value="9600">9600 baud</option>
+          <option value="0">Instant</option></select></div>
+      <div class="button-row">
+        <button id="restart">New orbit from x₀</button>
+        <button id="curve">Draw parabola</button>
+      </div>
+      </div></details>
+      <details><summary>Presets</summary><div class="inside">
+      <div class="button-row">
+        <button data-r="2.8">2.8 · fixed point</button>
+        <button data-r="3.2">3.2 · period 2</button>
+        <button data-r="3.5">3.5 · period 4</button>
+        <button data-r="3.83">3.83 · period 3</button>
+        <button data-r="3.9">3.9 · chaos</button>
+        <button data-r="4">4 · full chaos</button>
+      </div>
+      </div></details>
+      <details><summary>About the plot</summary><div class="inside">
+        <p>The vertical stroke evaluates the logistic map. The horizontal stroke returns that result to the diagonal for the next iteration. Change r to overlay another parabola. Page clears the storage tube.</p>
+        <div class="plate"><span>Beam coordinates</span><span id="oBeam">0,0</span></div>
+      </div></details>
+      <button class="share" id="share">Share setup</button>
+    </section>
+  </main>
+</body>
+</html>

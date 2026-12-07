@@ -1,0 +1,356 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		49DAB5697B6433548A8DCB4B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App.swift";
+			sourceTree = "<group>";
+		};
+		CA84D1343B96BAA8137C943E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "Instruments";
+			sourceTree = "<group>";
+		};
+		3685E330EC5277A9DD5661C6 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		59BD0A3FF43B32849B319E64 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		DF5B192FE80F93ACAF2EA928 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "DisplayTests.swift";
+			sourceTree = "<group>";
+		};
+		4E783A9E10D2A8ABA38CD11C = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "VectorLab.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		6C7CCDEB3609F1FAA874E941 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.cfbundle";
+			includeInIndex = 0;
+			path = "VectorLabUITests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = "PBXGroup";
+			children = (
+				4E783A9E10D2A8ABA38CD11C,
+				6C7CCDEB3609F1FAA874E941,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		E6FB06210FAFC02FD7479DDB = {
+			isa = "PBXGroup";
+			children = (
+				49DAB5697B6433548A8DCB4B,
+				59BD0A3FF43B32849B319E64,
+				3685E330EC5277A9DD5661C6,
+				CA84D1343B96BAA8137C943E,
+			);
+			path = "VectorLab";
+			sourceTree = "<group>";
+		};
+		04D13FD0AA6F0197CF2C9990 = {
+			isa = "PBXGroup";
+			children = (
+				DF5B192FE80F93ACAF2EA928,
+			);
+			path = "VectorLabUITests";
+			sourceTree = "<group>";
+		};
+		B28B7AF69320201D1CF206EB = {
+			isa = "PBXGroup";
+			children = (
+				E6FB06210FAFC02FD7479DDB,
+				04D13FD0AA6F0197CF2C9990,
+				FBDC4F23F93125BBEEAE800C,
+			);
+			sourceTree = "<group>";
+		};
+		D799BAE6088A90139B415FCC = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 0E8A3AD980EC179856012B7E;
+			remoteInfo = "VectorLab";
+		};
+		5C0EC4C984CC2AE2EEAA723F = {
+			isa = "PBXTargetDependency";
+			target = 0E8A3AD980EC179856012B7E;
+			targetProxy = D799BAE6088A90139B415FCC;
+		};
+		7C990B37D17DE01C18E2CBBE = {
+			isa = "PBXBuildFile";
+			fileRef = 49DAB5697B6433548A8DCB4B;
+		};
+		DAEEECC8F025117F166E3791 = {
+			isa = "PBXBuildFile";
+			fileRef = CA84D1343B96BAA8137C943E;
+		};
+		8EFD5743999F168D176AB696 = {
+			isa = "PBXBuildFile";
+			fileRef = 3685E330EC5277A9DD5661C6;
+		};
+		7082CC0B6FC1282FCEABD07A = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				TARGETED_DEVICE_FAMILY = "1";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "1.0";
+				CURRENT_PROJECT_VERSION = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				INFOPLIST_FILE = "VectorLab/Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.ngvrnd.VectorLab";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+			name = "Debug";
+		};
+		639A7CA24D39909E713B47F7 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				TARGETED_DEVICE_FAMILY = "1";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "1.0";
+				CURRENT_PROJECT_VERSION = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				INFOPLIST_FILE = "VectorLab/Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.ngvrnd.VectorLab";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+			name = "Release";
+		};
+		C57128001CE614BF8549D6BB = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				7082CC0B6FC1282FCEABD07A,
+				639A7CA24D39909E713B47F7,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		DAAC6D2A7BF0B26720FBAC9F = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				7C990B37D17DE01C18E2CBBE,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29E4D4BB2E741474C084D5F9 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939EA1576E83C411CDCEE41C = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				DAEEECC8F025117F166E3791,
+				8EFD5743999F168D176AB696,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0E8A3AD980EC179856012B7E = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = C57128001CE614BF8549D6BB;
+			buildPhases = (
+				DAAC6D2A7BF0B26720FBAC9F,
+				29E4D4BB2E741474C084D5F9,
+				939EA1576E83C411CDCEE41C,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "VectorLab";
+			productName = "VectorLab";
+			productReference = 4E783A9E10D2A8ABA38CD11C;
+			productType = "com.apple.product-type.application";
+		};
+		1E2990D091E812587C3D5EED = {
+			isa = "PBXBuildFile";
+			fileRef = DF5B192FE80F93ACAF2EA928;
+		};
+		FB520F6E62C2A172230C620F = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				TARGETED_DEVICE_FAMILY = "1";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "1.0";
+				CURRENT_PROJECT_VERSION = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.ngvrnd.VectorLab.UITests";
+				TEST_TARGET_NAME = "VectorLab";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+			name = "Debug";
+		};
+		FECE8ECE4507AB75FB580D0F = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				TARGETED_DEVICE_FAMILY = "1";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "1.0";
+				CURRENT_PROJECT_VERSION = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.ngvrnd.VectorLab.UITests";
+				TEST_TARGET_NAME = "VectorLab";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+			name = "Release";
+		};
+		6871298D1E405E385E89F67A = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				FB520F6E62C2A172230C620F,
+				FECE8ECE4507AB75FB580D0F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		EB276F6074484F7DFAB03F1E = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				1E2990D091E812587C3D5EED,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F613CE8B5E36DC29FB986608 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7EC8F06EC9858129C229C602 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A4721043EF7FE8B14BE5D9 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = 6871298D1E405E385E89F67A;
+			buildPhases = (
+				EB276F6074484F7DFAB03F1E,
+				F613CE8B5E36DC29FB986608,
+				7EC8F06EC9858129C229C602,
+			);
+			buildRules = ();
+			dependencies = (
+				5C0EC4C984CC2AE2EEAA723F,
+			);
+			name = "VectorLabUITests";
+			productName = "VectorLabUITests";
+			productReference = 6C7CCDEB3609F1FAA874E941;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		89E1FD6268CC0F221A2BE178 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.0";
+				CLANG_ENABLE_MODULES = "YES";
+				SWIFT_VERSION = "5.0";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+			};
+			name = "Debug";
+		};
+		E6DE6C99132752C914FEF632 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.0";
+				CLANG_ENABLE_MODULES = "YES";
+				SWIFT_VERSION = "5.0";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_TESTABILITY = "NO";
+			};
+			name = "Release";
+		};
+		862894B703A6DEDF96A9DD6C = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				89E1FD6268CC0F221A2BE178,
+				E6DE6C99132752C914FEF632,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = "PBXProject";
+			attributes = {
+				LastUpgradeCheck = "1600";
+				TargetAttributes = {
+					21A4721043EF7FE8B14BE5D9 = {
+						TestTargetID = 0E8A3AD980EC179856012B7E;
+					};
+				};
+			};
+			buildConfigurationList = 862894B703A6DEDF96A9DD6C;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en",
+				"Base",
+			);
+			mainGroup = B28B7AF69320201D1CF206EB;
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E,
+				21A4721043EF7FE8B14BE5D9,
+			);
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

@@ -1,0 +1,33 @@
+name: iPhone simulator
+on:
+  push:
+    branches: [iphone-vector-lab]
+    paths: ['VectorLab/**', '.github/workflows/iphone.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select an available iPhone
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          devices = json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / 'devices.json').read_text())['devices']
+          runtimes = sorted((r for r in devices if '.iOS-' in r), key=lambda r: tuple(map(int, r.split('.iOS-')[1].split('-'))), reverse=True)
+          iphone = next(d for r in runtimes for d in devices[r] if d['name'].startswith('iPhone') and d['isAvailable'])
+          print(iphone['name'], iphone['udid'])
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              print('IPHONE_UDID=' + iphone['udid'], file=env)
+          PY
+      - name: Build and exercise all three displays
+        run: |
+          xcodebuild test -project VectorLab/VectorLab.xcodeproj -scheme VectorLab \
+            -destination "platform=iOS Simulator,id=$IPHONE_UDID" \
+            -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/VectorLab.xcresult" \
+            CODE_SIGNING_ALLOWED=NO
